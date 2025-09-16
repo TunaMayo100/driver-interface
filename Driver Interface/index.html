@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Driver Interface</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- header menu icons -->
+    <header class="header">
+        <div class="header-left">
+            <button class="hamburger-menu" id="hamburgerMenu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="title" id="pageTitle">Driver Interface</h1>
+        </div>
+        <div class="header-right">         
+            <button class="settings-btn" id="settingsBtn">
+                <i class="fas fa-cog"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- sidebar panel -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="profile-pic" id="profilePic">JD</div>
+            <div class="driver-info">
+                <div class="driver-name">John Driver</div>
+                <div class="driver-status">Online</div>
+            </div>
+        </div>
+        <ul class="menu">
+            <li class="menu-item" data-section="driver-interface">
+                <a href="#"><i class="fas fa-map-marked-alt"></i> Map</a>
+            </li>
+            <li class="menu-item" data-section="history">
+                <a href="#"><i class="fas fa-history"></i> Transaction History</a>
+            </li>
+            <li class="menu-item" data-section="emergency">
+                <a href="#"><i class="fas fa-exclamation-triangle"></i> Emergency</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- sidebar overlay -->
+    <div class="overlay" id="overlay"></div>
+        <div class="search-results" id="searchResults">
+            <!-- Search results will appear here -->
+        </div>
+    </div>
+
+    <!-- settings panel -->
+    <div class="settings-panel" id="settingsPanel">
+        <h2 class="settings-title">Settings</h2>
+        <button class="close-settings" id="closeSettings">
+            <i class="fas fa-times"></i>
+        </button>
+        
+        <div class="setting-item">
+            <label class="setting-label">Theme</label>
+            <select class="setting-control" id="themeSelect">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="system">System Default</option>
+            </select>
+        </div>
+        
+        <div class="setting-item">
+            <label class="setting-label">Notifications</label>
+            <select class="setting-control" id="notificationsSelect">
+                <option value="all">All Notifications</option>
+                <option value="important">Important Only</option>
+                <option value="none">None</option>
+            </select>
+        </div>
+        
+        <button class="emergency-btn" style="width: 100%; margin-top: 20px;" id="saveSettings">
+            Save Settings
+        </button>
+        <button id="logoutBtn" class="logout-btn" style="margin-top:20px;width:100%;">Logout</button>
+    </div>
+
+    <!-- profile -->
+    <div class="profile-modal" id="profileModal">
+        <div class="profile-content">
+            <button class="close-profile" id="closeProfile">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="profile-header">
+                <div class="modal-profile-pic">JD</div>
+                <h2>John Driver</h2>
+                <p>Professional Driver</p>
+            </div>
+            <div class="profile-details">
+                <div class="profile-detail">
+                    <span class="profile-detail-label">Driver ID:</span> D-78945
+                </div>
+                <div class="profile-detail">
+                    <span class="profile-detail-label">Vehicle:</span>
+                </div>
+                <div class="profile-detail">
+                    <span class="profile-detail-label">Rating:</span> (0.0)
+                </div>
+                <div class="profile-detail">
+                    <span class="profile-detail-label">Trips Completed:</span> 00
+                </div>
+                <div class="profile-detail">
+                    <span class="profile-detail-label">Member Since:</span> 00/00/0000
+                </div>
+            </div>          
+        </div>
+    </div>
+
+    <!-- main section -->
+    <main class="main-content">
+        <!-- driver section -->
+       <section class="content-section active" id="driver-interface">
+    <div class="driver-interface">
+        <h2 class="interface-title">Map</h2>
+        <div id="map-holder"></div>
+        <form id="map-search-form" style="margin-top:20px; display:flex; gap:10px;">
+            <input type="text" id="destination-input" placeholder="Enter destination..." style="flex:1; padding:10px; border-radius:5px; border:1px solid #ccc;">
+            <button type="submit" class="search-btn" style="padding:10px 20px; border-radius:5px; background:#27ae60; color:white; border:none;">Search</button>
+        </form>
+    </div>
+</section>
+
+        <!-- transaction history -->
+<section class="content-section" id="history">
+    <div class="driver-interface">
+        <h2 class="interface-title">Transaction History</h2>
+        <div id="historyList" class="history-list">
+            <!-- transactions will be injected here -->
+        </div>
+    </div>
+</section>
+
+<!-- viewing transaction details and uploading proof -->
+<div class="profile-modal" id="historyModal">
+    <div class="profile-content">
+        <button class="close-profile" id="closeHistoryModal">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="profile-header">
+            <h2 id="historyModalTitle">Trip Details</h2>
+        </div>
+        <div class="profile-details" id="historyModalDetails">
+            <!-- details will be injected here -->
+        </div>
+        <div id="proofSection" style="margin-top:15px; display:none;">
+            <label for="proofUpload"><strong>Upload Proof of Delivery:</strong></label>
+            <input type="file" id="proofUpload" accept="image/*">
+            <button id="submitProofBtn" style="margin-top:10px;">Submit Proof</button>
+        </div>
+        <div id="proofPreview" style="margin-top:10px;"></div>
+    </div>
+</div>
+
+        <!-- emergency Section -->
+        <section class="content-section" id="emergency">
+            <div class="driver-interface">
+                <h2 class="interface-title">Emergency</h2>
+                <div class="emergency-card">
+                    <h3><i class="fas fa-exclamation-circle"></i> Emergency Assistance</h3>
+                    <p>Use this only in case of emergency situations</p>
+                    <button class="emergency-btn" id="emergencyBtn">
+                        Request Emergency Help
+                    </button>
+                </div>
+                <div class="controller-card" style="margin-top: 20px;">
+                    <h3 class="controller-title">Emergency Contacts</h3>
+                    <ul style="list-style: none; margin-top: 10px;">
+                        <li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+                            <i class="fas fa-phone" style="margin-right: 10px;"></i> 
+                            Emergency Services: 999
+                        </li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+                            <i class="fas fa-phone" style="margin-right: 10px;"></i> 
+                            Company Security: 123-456-789
+                        </li>
+                        <li style="padding: 8px 0;">
+                            <i class="fas fa-phone" style="margin-right: 10px;"></i> 
+                            Roadside Assistance: 123-456-789
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="main.js"></script>
+
+</body>
+</html>
